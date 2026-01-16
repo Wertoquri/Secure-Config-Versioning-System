@@ -1,0 +1,65 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run SCVS MySQL (Docker)",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"-f",
+				"${workspaceFolder}\\docker-compose.mysql.yml",
+				"up",
+				"-d"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run SCVS Server (TLS)",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				},
+				{
+					"label": "Run SCVS Server (MySQL + wait health)",
+					"type": "shell",
+					"command": "powershell",
+					"args": [
+						"-NoProfile",
+						"-ExecutionPolicy",
+						"Bypass",
+						"-File",
+						"${workspaceFolder}\\scripts\\run-server-mysql-wait.ps1"
+					],
+					"isBackground": false,
+					"problemMatcher": [],
+					"group": "build"
+				},
+				{
+					"label": "Run SCVS Server (MySQL)",
+					"type": "shell",
+					"command": "powershell",
+					"args": [
+						"-NoProfile",
+						"-ExecutionPolicy",
+						"Bypass",
+						"-File",
+						"${workspaceFolder}\\scripts\\run-server-mysql.ps1"
+					],
+					"isBackground": false,
+					"problemMatcher": [],
+					"group": "build"
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\\\scripts\\\\run-server-tls.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

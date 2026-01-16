@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secure Config Versioning System</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Secure Config Versioning System</h1>
+        <p>Web UI для аудиту, diff, refs та approvals</p>
+      </div>
+      <div class="auth">
+        <label>
+          API key
+          <input id="apiKey" type="password" placeholder="token-read" />
+        </label>
+        <label>
+          Tenant
+          <input id="tenant" type="text" placeholder="team-a" list="tenantList" />
+          <datalist id="tenantList"></datalist>
+        </label>
+        <div class="auth-actions">
+          <button id="saveAuth">Apply</button>
+          <button id="clearAuth" class="secondary">Clear</button>
+        </div>
+      </div>
+    </header>
+    <div id="statusBar" class="status-bar"></div>
+    <div class="health-row">
+      <div id="healthBar" class="health-bar"></div>
+      <button id="refreshHealth" class="secondary">Update health</button>
+    </div>
+
+    <main>
+      <section class="panel">
+        <h2>Refs</h2>
+        <button id="refreshRefs">Refresh</button>
+        <div class="grid">
+          <div class="card">
+            <h3>Refs list</h3>
+            <ul id="refsList"></ul>
+          </div>
+          <div class="card">
+            <h3>Commit detail</h3>
+            <pre id="commitDetail">Select a ref</pre>
+          </div>
+          <div class="card">
+            <h3>Object content</h3>
+            <pre id="objectDetail">Select a ref</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Audit</h2>
+        <div class="form-row">
+          <input id="auditRef" type="text" placeholder="ref (dev)" />
+          <input id="auditAuthor" type="text" placeholder="author" />
+          <input id="auditLimit" type="number" value="50" min="1" />
+          <button id="refreshAudit">Fetch</button>
+          <button id="exportAudit" class="secondary">Export CSV</button>
+        </div>
+        <pre id="auditOutput"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>Diff</h2>
+        <div class="form-row">
+          <input id="diffFrom" type="text" placeholder="from (ref:dev)" />
+          <input id="diffTo" type="text" placeholder="to (ref:staging)" />
+          <button id="runDiff">Diff</button>
+        </div>
+        <div id="diffOutput" class="diff-output"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Proposals</h2>
+        <div class="form-row">
+          <button id="refreshProposals">Refresh</button>
+        </div>
+        <div class="card">
+          <ul id="proposalList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="/ui/app.js"></script>
+  </body>
+</html>

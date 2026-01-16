@@ -1,0 +1,44 @@
+name: Policy checks
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  policy-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+      - name: Policy validation
+        run: |
+          files=$(git ls-files configs \
+            | grep -E '\.(ya?ml|json|toml)$' \
+            | grep -v '^configs/schema.json$' \
+            | grep -v '^configs/policy.json$' \
+            | grep -v '^configs/invalid\.' || true)
+          if [ -z "$files" ]; then
+            echo "No config files to validate."
+            exit 0
+          fi
+          cargo build --bin scvs-policy-check
+          for file in $files; do
+            echo "Validating $file"
+            ./target/debug/scvs-policy-check -- \
+              --schema configs/schema.json \
+              --policy configs/policy.json \
+              --file "$file"
+          done

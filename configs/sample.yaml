@@ -1,0 +1,8 @@
+service:
+  name: payments
+  feature_flags:
+    new_checkout: true
+    fraud_rules_v2: true
+limits:
+  max_qps: 1500
+  timeout_ms: 250

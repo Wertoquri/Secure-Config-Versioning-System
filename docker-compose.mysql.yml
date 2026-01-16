@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: scvs-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: scvsroot
+      MYSQL_DATABASE: scvs_meta
+      MYSQL_USER: scvs
+      MYSQL_PASSWORD: scvs
+    ports:
+      - "3306:3306"
+    volumes:
+      - scvs_mysql_data:/var/lib/mysql
+volumes:
+  scvs_mysql_data:

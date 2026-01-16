@@ -1,0 +1,10 @@
+{
+  "required": ["service.name", "limits.max_qps", "limits.timeout_ms"],
+  "properties": {
+    "service.name": "string",
+    "service.feature_flags.new_checkout": "boolean",
+    "service.feature_flags.fraud_rules_v2": "boolean",
+    "limits.max_qps": "integer",
+    "limits.timeout_ms": "integer"
+  }
+}

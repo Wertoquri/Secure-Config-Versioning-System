@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "type": "max_number", "path": "limits.max_qps", "max": 2000 },
+    { "type": "deny_value", "path": "service.feature_flags.new_checkout", "value": false }
+  ]
+}
